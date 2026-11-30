@@ -1,13 +1,12 @@
-﻿<!-- ======= Sidebar ======= -->
 
 @inject SistemadeVentasSupermercado.Web.Services.Abstractions.IUsersService _usersService
 
-<aside id="sidebar" class="sidebar">
+<aside id="sidebar" class="sv-menu" aria-label="Menú principal">
 
-    <ul class="sidebar-nav" id="sidebar-nav">
+    <ul>
 
-        <li class="nav-item">
-            <a class="nav-link " asp-controller="Home" asp-action="Index">
+        <li>
+            <a asp-controller="Home" asp-action="Index">
                 <i class="bi bi-house"></i>
                 <span>Inicio</span>
             </a>
@@ -15,8 +14,8 @@
 
         @if (await _usersService.CurrentUserIsAuthorizedAsync("createSales", "Ventas"))
         {
-            <li class="nav-item">
-                <a class="nav-link collapsed" asp-controller="Sales" asp-action="Create">
+            <li>
+                <a asp-controller="Sales" asp-action="Create">
                     <i class="bi bi-cart3"></i><span>Punto de venta</span>
                 </a>
             </li>
@@ -28,8 +27,8 @@
                   && await _usersService.CurrentUserIsAuthorizedAsync("cancelSales", "Ventas")
                   && await _usersService.CurrentUserIsAuthorizedAsync("createReturns", "Ventas")))
         {
-            <li class="nav-item">
-                <a class="nav-link collapsed" asp-controller="Sales" asp-action="Assist">
+            <li>
+                <a asp-controller="Sales" asp-action="Assist">
                     <i class="bi bi-arrow-counterclockwise"></i><span>Anular o devolver</span>
                 </a>
             </li>
@@ -37,8 +36,8 @@
 
         @if (await _usersService.CurrentUserIsAuthorizedAsync("showSales", "Ventas"))
         {
-            <li class="nav-item">
-                <a class="nav-link collapsed" asp-controller="Sales" asp-action="Index">
+            <li>
+                <a asp-controller="Sales" asp-action="Index">
                     <i class="bi bi-receipt"></i><span>Ventas</span>
                 </a>
             </li>
@@ -46,8 +45,8 @@
 
         @if (await _usersService.CurrentUserIsAuthorizedAsync("manageCashSessions", "Caja"))
         {
-            <li class="nav-item">
-                <a class="nav-link collapsed" asp-controller="CashSessions" asp-action="Current">
+            <li>
+                <a asp-controller="CashSessions" asp-action="Current">
                     <i class="bi bi-safe"></i><span>Mi caja</span>
                 </a>
             </li>
@@ -55,8 +54,8 @@
 
         @if (await _usersService.CurrentUserIsAuthorizedAsync("showCashSessions", "Caja"))
         {
-            <li class="nav-item">
-                <a class="nav-link collapsed" asp-controller="CashSessions" asp-action="Index">
+            <li>
+                <a asp-controller="CashSessions" asp-action="Index">
                     <i class="bi bi-journal-check"></i><span>Turnos de caja</span>
                 </a>
             </li>
@@ -64,8 +63,8 @@
 
         @if (await _usersService.CurrentUserIsAuthorizedAsync("showReports", "Reportes"))
         {
-            <li class="nav-item">
-                <a class="nav-link collapsed" asp-controller="Reports" asp-action="Index">
+            <li>
+                <a asp-controller="Reports" asp-action="Index">
                     <i class="bi bi-bar-chart-line"></i><span>Reportes</span>
                 </a>
             </li>
@@ -73,8 +72,8 @@
 
         @if (await _usersService.CurrentUserIsAuthorizedAsync("showCashierReport", "Reportes"))
         {
-            <li class="nav-item">
-                <a class="nav-link collapsed" asp-controller="CashierReports" asp-action="Index">
+            <li>
+                <a asp-controller="CashierReports" asp-action="Index">
                     <i class="bi bi-person-lines-fill"></i><span>Reporte por cajero</span>
                 </a>
             </li>
@@ -82,8 +81,8 @@
 
         @if (await _usersService.CurrentUserIsAuthorizedAsync("showProducts" , "Productos"))
         {
-            <li class="nav">
-                <a class="nav-link collapsed" asp-controller="Product" asp-action="Index">
+            <li>
+                <a asp-controller="Product" asp-action="Index">
                     <i class="bi bi-book"></i><span>Productos</span>
                 </a>
 
@@ -92,8 +91,8 @@
 
         @if (await _usersService.CurrentUserIsAuthorizedAsync("showCategories", "Categorias"))
         {
-            <li class="nav">
-                <a class="nav-link collapsed" asp-controller="Category" asp-action="Index">
+            <li>
+                <a asp-controller="Category" asp-action="Index">
                     <i class="bi bi-tags"></i><span>Categorías</span>
                 </a>
             </li>
@@ -101,8 +100,8 @@
 
         @if (await _usersService.CurrentUserIsAuthorizedAsync("showSuppliers", "Proveedores"))
         {
-            <li class="nav">
-                <a class="nav-link collapsed" asp-controller="Suppliers" asp-action="Index">
+            <li>
+                <a asp-controller="Suppliers" asp-action="Index">
                     <i class="bi bi-truck"></i><span>Proveedores</span>
                 </a>
             </li>
@@ -110,16 +109,16 @@
 
         @if (await _usersService.CurrentUserIsAuthorizedAsync("showPurchases", "Compras"))
         {
-            <li class="nav-item">
-                <a class="nav-link collapsed" asp-controller="Purchases" asp-action="Index">
+            <li>
+                <a asp-controller="Purchases" asp-action="Index">
                     <i class="bi bi-bag-plus"></i><span>Compras</span>
                 </a>
             </li>
         }
         else if (await _usersService.CurrentUserIsAuthorizedAsync("createPurchases", "Compras"))
         {
-            <li class="nav-item">
-                <a class="nav-link collapsed" asp-controller="Purchases" asp-action="Create">
+            <li>
+                <a asp-controller="Purchases" asp-action="Create">
                     <i class="bi bi-bag-plus"></i><span>Registrar compra</span>
                 </a>
             </li>
@@ -127,8 +126,8 @@
 
         @if (await _usersService.CurrentUserIsAuthorizedAsync("showInventory", "Inventario"))
         {
-            <li class="nav-item">
-                <a class="nav-link collapsed" asp-controller="Inventory" asp-action="Index">
+            <li>
+                <a asp-controller="Inventory" asp-action="Index">
                     <i class="bi bi-boxes"></i><span>Inventario</span>
                 </a>
             </li>
@@ -136,8 +135,8 @@
 
         @if (await _usersService.CurrentUserIsAuthorizedAsync("showClients", "Clientes"))
         {
-            <li class="nav">
-                <a class="nav-link collapsed" asp-controller="Client" asp-action="Index">
+            <li>
+                <a asp-controller="Client" asp-action="Index">
                     <i class="bi bi-person-add"></i><span>Clientes</span>
                 </a>
 
@@ -146,31 +145,30 @@
 
         @if (await _usersService.CurrentUserIsAuthorizedAsync("showUsers", "Usuarios"))
         {
-            <li class="nav-item">
-                <a class="nav-link collapsed" asp-controller="Users" asp-action="Index">
-                    <i class="bi bi-person"></i> <span>Usuarios</span>
+            <li>
+                <a asp-controller="Users" asp-action="Index">
+                    <i class="bi bi-person"></i><span>Usuarios</span>
                 </a>
             </li>
         }
 
         @if (await _usersService.CurrentUserIsAuthorizedAsync("showUserActivity", "Usuarios"))
         {
-            <li class="nav-item">
-                <a class="nav-link collapsed" asp-controller="UserActivity" asp-action="Index">
-                    <i class="bi bi-clock-history"></i> <span>Actividad de usuarios</span>
+            <li>
+                <a asp-controller="UserActivity" asp-action="Index">
+                    <i class="bi bi-clock-history"></i><span>Actividad de usuarios</span>
                 </a>
             </li>
         }
 
         @if (await _usersService.CurrentUserIsAuthorizedAsync("showRoles", "Roles"))
         {
-            <li class="nav-item">
-                <a class="nav-link collapsed" asp-controller="Roles" asp-action="Index">
-                    <i class="bi bi-lock"></i> <span>Roles</span>
+            <li>
+                <a asp-controller="Roles" asp-action="Index">
+                    <i class="bi bi-lock"></i><span>Roles</span>
                 </a>
             </li>
         }
-
 
     </ul>
 

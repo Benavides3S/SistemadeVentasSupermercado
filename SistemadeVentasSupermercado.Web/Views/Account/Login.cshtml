@@ -1,4 +1,4 @@
-﻿@model LoginDTO
+@model LoginDTO
 
 @{
     Layout = null;
@@ -12,95 +12,55 @@
 
     <title>Iniciar sesión - Sistema de Ventas</title>
     <meta name="robots" content="noindex, nofollow">
-    <meta content="" name="description">
-    <meta content="" name="keywords">
-
-
     @await Html.PartialAsync("_Styles")
 </head>
 
 <body>
 
-    <main>
-        <div class="container">
+    <main class="sv-pantalla-centrada">
 
-            <section class="section register min-vh-100 d-flex flex-column align-items-center justify-content-center py-4">
-                <div class="container">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-4 col-md-6 d-flex flex-column align-items-center justify-content-center">
-
-                            <div class="d-flex justify-content-center py-4">
-                                <a asp-controller="Home" asp-action="Index" class="logo d-flex align-items-center w-auto">
-                                    <img src="~/assets/img/logo.png" alt="">
-                                    <span class="d-none d-lg-block">Sistema de Ventas</span>
-                                </a>
-                            </div><!-- End Logo -->
-
-                            <div class="card mb-3">
-
-                                <div class="card-body">
-
-                                    <div class="pt-4 pb-2">
-                                        <h5 class="card-title text-center pb-0 fs-4">Iniciar sesión</h5>
-                                        <p class="text-center small">Ingrese su usuario &amp; y contraseña</p>
-                                    </div>
-
-                                    <form class="row g-3 needs-validation" novalidate="" asp-action="Login" method="POST">
-
-                                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-                                        <div class="col-12">
-                                            <label class="form-label">@Html.DisplayNameFor(model => model.Email)</label>
-                                            <div class="input-group has-validation">
-                                                <span class="input-group-text" id="inputGroupPrepend">@@</span>
-                                                <input asp-for="Email" type="text" class="form-control">
-                                            </div>
-                                            <span asp-validation-for="Email" class="text-danger"></span>
-                                        </div>
-
-                                        <div class="col-12">
-                                            <label class="form-label">@Html.DisplayNameFor(model => model.Password)</label>
-                                            <input type="password" asp-for="Password" class="form-control" autocomplete="current-password">
-                                            <span asp-validation-for="Password" class="text-danger"></span>
-                                        </div>
-
-                                        @* TODO *@
-                                        @* <div class="col-12">
-                              <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="remember" value="true" id="rememberMe">
-                                <label class="form-check-label" for="rememberMe">Remember me</label>
-                              </div>
-                            </div> *@
-
-                                        <div class="col-12">
-                                            <button class="btn btn-primary w-100" type="submit">Inicias sesión</button>
-                                        </div>
-                                    </form>
-
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-            </section>
-
+        <div class="sv-marca">
+            <img src="~/img/logo.svg" alt="">
+            <span>Sistema de Ventas</span>
         </div>
-    </main><!-- End #main -->
 
-    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+        <div class="card">
+            <div class="card-body p-4">
 
+                <h1 class="h4 text-center mb-1">Iniciar sesión</h1>
+                <p class="text-center text-secondary small mb-4">Ingresa tu correo y tu contraseña</p>
 
+                <form class="row g-3" novalidate="" asp-action="Login" method="POST">
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="col-12">
+                        <label asp-for="Email" class="form-label"></label>
+                        <div class="input-group has-validation">
+                            <span class="input-group-text"><i class="bi bi-envelope" aria-hidden="true"></i></span>
+                            <input asp-for="Email" type="text" class="form-control" autocomplete="username">
+                        </div>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input type="password" asp-for="Password" class="form-control" autocomplete="current-password">
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <button class="btn btn-primary w-100" type="submit">Iniciar sesión</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </main>
+
+    @* Sin validación en el navegador: el servidor registra en el historial los correos mal escritos. *@
     @await Html.PartialAsync("_Scripts")
-
-    @section Scripts {
-
-        @{
-            await Html.RenderPartialAsync("_ValidationScriptsPartial");
-        }
-    }
-
 
 </body>
 </html>

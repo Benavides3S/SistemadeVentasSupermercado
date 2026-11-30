@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Sistema de Ventas">
+  <rect width="32" height="32" rx="7" fill="#185FA5"/>
+  <path d="M11 13 L16 7 L21 13" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7 13 H25 L23 24 H9 Z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M13 16 V21 M16 16 V21 M19 16 V21" stroke="#185FA5" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,436 @@
+/* ==========================================================================
+   Estilos propios del Sistema de Ventas (sin plantilla).
+   Se apoyan en Bootstrap 5.3 (MIT). Los colores y las esquinas se cambian
+   solo aquí, en las variables de :root.
+   ========================================================================== */
+
+:root {
+    /* Color principal y sus variantes */
+    --sv-primario: #185FA5;
+    --sv-primario-hover: #134d87;
+    --sv-primario-claro: #E6F1FB;
+    --sv-primario-oscuro: #0C447C;
+    --sv-primario-rgb: 24, 95, 165;
+
+    /* Superficies, bordes y textos */
+    --sv-fondo: #F4F6F8;
+    --sv-superficie: #ffffff;
+    --sv-borde: #E3E6EA;
+    --sv-texto: #1F2328;
+    --sv-texto-suave: #5B6470;
+
+    /* Forma */
+    --sv-radio: 6px;
+    --sv-ancho-menu: 250px;
+    --sv-alto-encabezado: 60px;
+
+    /* Bootstrap toma estos valores para botones, enlaces, campos, etc. */
+    --bs-primary: var(--sv-primario);
+    --bs-primary-rgb: var(--sv-primario-rgb);
+    --bs-primary-text-emphasis: var(--sv-primario-oscuro);
+    --bs-primary-bg-subtle: var(--sv-primario-claro);
+    --bs-primary-border-subtle: #B5D4F4;
+    --bs-link-color: var(--sv-primario);
+    --bs-link-color-rgb: var(--sv-primario-rgb);
+    --bs-link-hover-color: var(--sv-primario-oscuro);
+    --bs-link-hover-color-rgb: 12, 68, 124;
+    --bs-body-font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --bs-body-color: var(--sv-texto);
+    /* Bootstrap usa este fondo para campos y tarjetas: blanco. El fondo gris de la página va en body. */
+    --bs-body-bg: var(--sv-superficie);
+    --bs-border-color: var(--sv-borde);
+    --bs-border-radius: var(--sv-radio);
+    --bs-border-radius-sm: 4px;
+    --bs-border-radius-lg: 8px;
+    --bs-focus-ring-color: rgba(var(--sv-primario-rgb), .25);
+}
+
+body {
+    background: var(--sv-fondo);
+    color: var(--sv-texto);
+}
+
+/* --------------------------------------------------------------------------
+   Componentes de Bootstrap con el color principal
+   -------------------------------------------------------------------------- */
+.btn-primary {
+    --bs-btn-bg: var(--sv-primario);
+    --bs-btn-border-color: var(--sv-primario);
+    --bs-btn-hover-bg: var(--sv-primario-hover);
+    --bs-btn-hover-border-color: var(--sv-primario-hover);
+    --bs-btn-active-bg: var(--sv-primario-oscuro);
+    --bs-btn-active-border-color: var(--sv-primario-oscuro);
+    --bs-btn-disabled-bg: var(--sv-primario);
+    --bs-btn-disabled-border-color: var(--sv-primario);
+    --bs-btn-focus-shadow-rgb: var(--sv-primario-rgb);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--sv-primario);
+    --bs-btn-border-color: var(--sv-primario);
+    --bs-btn-hover-bg: var(--sv-primario);
+    --bs-btn-hover-border-color: var(--sv-primario);
+    --bs-btn-active-bg: var(--sv-primario-oscuro);
+    --bs-btn-active-border-color: var(--sv-primario-oscuro);
+    --bs-btn-disabled-color: var(--sv-primario);
+    --bs-btn-disabled-border-color: var(--sv-primario);
+    --bs-btn-focus-shadow-rgb: var(--sv-primario-rgb);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #85B7EB;
+    box-shadow: 0 0 0 .2rem rgba(var(--sv-primario-rgb), .2);
+}
+
+.form-check-input:checked {
+    background-color: var(--sv-primario);
+    border-color: var(--sv-primario);
+}
+
+.form-check-input:focus {
+    border-color: #85B7EB;
+    box-shadow: 0 0 0 .2rem rgba(var(--sv-primario-rgb), .2);
+}
+
+.pagination {
+    --bs-pagination-color: var(--sv-primario);
+    --bs-pagination-hover-color: var(--sv-primario-oscuro);
+    --bs-pagination-focus-color: var(--sv-primario-oscuro);
+    --bs-pagination-active-bg: var(--sv-primario);
+    --bs-pagination-active-border-color: var(--sv-primario);
+    --bs-pagination-focus-box-shadow: 0 0 0 .2rem rgba(var(--sv-primario-rgb), .2);
+}
+
+.nav-pills {
+    --bs-nav-pills-link-active-bg: var(--sv-primario);
+}
+
+.nav {
+    --bs-nav-link-color: var(--sv-primario);
+    --bs-nav-link-hover-color: var(--sv-primario-oscuro);
+}
+
+.dropdown-menu {
+    --bs-dropdown-link-active-bg: var(--sv-primario);
+    --bs-dropdown-border-color: var(--sv-borde);
+    font-size: 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+}
+
+.dropdown-menu .dropdown-item i {
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+.list-group {
+    --bs-list-group-active-bg: var(--sv-primario);
+    --bs-list-group-active-border-color: var(--sv-primario);
+}
+
+.progress {
+    --bs-progress-bar-bg: var(--sv-primario);
+}
+
+/* Tarjetas: blancas, borde fino, sin sombra pesada */
+.card {
+    --bs-card-border-color: var(--sv-borde);
+    --bs-card-cap-bg: var(--sv-superficie);
+    margin-bottom: 24px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+}
+
+.card-header {
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.card-title {
+    padding: 18px 0 14px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--sv-texto);
+}
+
+.card-header h3,
+.card-header .h3 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.table {
+    --bs-table-border-color: var(--sv-borde);
+}
+
+.table > thead th {
+    font-weight: 600;
+    color: var(--sv-texto-suave);
+    font-size: .92em;
+}
+
+/* --------------------------------------------------------------------------
+   Estructura: encabezado, menú lateral, contenido y pie
+   -------------------------------------------------------------------------- */
+.sv-encabezado {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 997;
+    height: var(--sv-alto-encabezado);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px 0 12px;
+    background: var(--sv-superficie);
+    border-bottom: 1px solid var(--sv-borde);
+}
+
+.sv-boton-menu {
+    border: 0;
+    background: transparent;
+    color: var(--sv-texto-suave);
+    font-size: 26px;
+    line-height: 1;
+    padding: 4px 6px;
+    border-radius: var(--sv-radio);
+}
+
+.sv-boton-menu:hover {
+    background: var(--sv-primario-claro);
+    color: var(--sv-primario-oscuro);
+}
+
+.sv-marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--sv-texto);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.sv-marca:hover {
+    color: var(--sv-texto);
+}
+
+.sv-marca img {
+    width: 32px;
+    height: 32px;
+}
+
+.sv-encabezado-derecha {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sv-usuario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--sv-texto);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.sv-usuario:hover {
+    color: var(--sv-primario-oscuro);
+}
+
+.sv-usuario-menu .dropdown-header h6 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--sv-texto);
+}
+
+.sv-usuario-menu .dropdown-header span {
+    font-size: 13px;
+    color: var(--sv-texto-suave);
+}
+
+/* Menú lateral */
+.sv-menu {
+    position: fixed;
+    top: var(--sv-alto-encabezado);
+    left: 0;
+    bottom: 0;
+    z-index: 996;
+    width: var(--sv-ancho-menu);
+    padding: 16px 12px;
+    overflow-y: auto;
+    background: var(--sv-superficie);
+    border-right: 1px solid var(--sv-borde);
+    transition: transform .2s ease;
+}
+
+.sv-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sv-menu li {
+    margin-bottom: 2px;
+}
+
+.sv-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: var(--sv-radio);
+    color: var(--sv-texto-suave);
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.sv-menu a i {
+    font-size: 17px;
+    width: 20px;
+    text-align: center;
+}
+
+.sv-menu a:hover {
+    background: var(--sv-fondo);
+    color: var(--sv-texto);
+}
+
+.sv-menu a.active {
+    background: var(--sv-primario-claro);
+    color: var(--sv-primario-oscuro);
+    font-weight: 600;
+}
+
+/* Contenido */
+.sv-contenido {
+    margin-top: var(--sv-alto-encabezado);
+    margin-left: var(--sv-ancho-menu);
+    padding: 24px;
+    min-height: calc(100vh - var(--sv-alto-encabezado) - 56px);
+    transition: margin-left .2s ease;
+}
+
+.sv-pie {
+    margin-left: var(--sv-ancho-menu);
+    padding: 16px 24px;
+    font-size: 13px;
+    color: var(--sv-texto-suave);
+    border-top: 1px solid var(--sv-borde);
+    transition: margin-left .2s ease;
+}
+
+/* Fondo oscuro detrás del menú en el celular */
+.sv-menu-fondo {
+    display: none;
+}
+
+/* Computador: el botón oculta el menú para ganar espacio */
+@media (min-width: 1200px) {
+    body.sv-menu-oculto .sv-menu {
+        transform: translateX(-100%);
+    }
+
+    body.sv-menu-oculto .sv-contenido,
+    body.sv-menu-oculto .sv-pie {
+        margin-left: 0;
+    }
+}
+
+/* Tableta y celular: el menú empieza oculto y se abre encima */
+@media (max-width: 1199.98px) {
+    .sv-menu {
+        transform: translateX(-100%);
+    }
+
+    .sv-contenido,
+    .sv-pie {
+        margin-left: 0;
+    }
+
+    body.sv-menu-abierto .sv-menu {
+        transform: none;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, .12);
+    }
+
+    body.sv-menu-abierto .sv-menu-fondo {
+        display: block;
+        position: fixed;
+        inset: var(--sv-alto-encabezado) 0 0 0;
+        z-index: 995;
+        background: rgba(0, 0, 0, .3);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .sv-contenido {
+        padding: 16px;
+    }
+
+    .sv-encabezado .sv-marca span {
+        display: none;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Título de cada página y migas de pan
+   -------------------------------------------------------------------------- */
+.pagetitle {
+    margin-bottom: 16px;
+}
+
+.pagetitle h1 {
+    margin-bottom: 2px;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--sv-texto);
+}
+
+.breadcrumb {
+    margin: 0;
+    font-size: 13px;
+    color: var(--sv-texto-suave);
+}
+
+.breadcrumb a {
+    color: var(--sv-texto-suave);
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    color: var(--sv-primario);
+}
+
+.breadcrumb .active {
+    color: var(--sv-texto);
+}
+
+/* --------------------------------------------------------------------------
+   Pantallas sin menú (iniciar sesión, pantalla bloqueada)
+   -------------------------------------------------------------------------- */
+.sv-pantalla-centrada {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.sv-pantalla-centrada .card {
+    width: 100%;
+    max-width: 400px;
+}
+
+.sv-pantalla-centrada .sv-marca {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.sv-pantalla-centrada .sv-marca img {
+    width: 40px;
+    height: 40px;
+}

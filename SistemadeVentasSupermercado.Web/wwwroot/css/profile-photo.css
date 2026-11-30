@@ -11,13 +11,10 @@
 }
 
 .sv-avatar-iniciales {
-    background: #012970;
-    color: #fff;
-}
-
-/* La plantilla da estilo a los <span> del menú del usuario: las iniciales conservan el suyo. */
-.header-nav .nav-profile .sv-avatar-iniciales {
+    background: #E6F1FB;
+    color: #0C447C;
     font-size: 14px;
+    font-weight: 600;
 }
 
 .sv-foto-grande .sv-avatar {
