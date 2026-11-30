@@ -23,9 +23,14 @@ WebApplication app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
+    // Excepciones: página propia sin detalles técnicos (en Development se ve la página de diagnóstico).
+    app.UseExceptionHandler("/Error/500");
     app.UseHsts();
 }
+
+// Respuestas 4xx/5xx sin contenido (dirección inexistente, NotFound(), formulario caducado...): página propia.
+// Las que ya traen contenido (JSON, archivos) no se tocan. Ver ErrorController.
+app.UseStatusCodePagesWithReExecute("/Error/{0}");
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();

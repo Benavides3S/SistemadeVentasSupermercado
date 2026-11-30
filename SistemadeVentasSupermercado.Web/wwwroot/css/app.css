@@ -434,3 +434,47 @@ body {
     width: 40px;
     height: 40px;
 }
+
+/* --------------------------------------------------------------------------
+   Páginas de error (Views/Error/Status.cshtml)
+   -------------------------------------------------------------------------- */
+.sv-error {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding-top: 24px;
+}
+
+.sv-error .card {
+    width: 100%;
+    max-width: 500px;
+}
+
+.sv-pantalla-centrada .sv-error {
+    padding-top: 0;
+}
+
+.sv-pantalla-centrada .sv-error .card {
+    max-width: 500px;
+}
+
+.sv-error-icono {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--sv-primario-claro);
+    color: var(--sv-primario);
+    font-size: 34px;
+}
+
+.sv-error-codigo {
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--sv-texto-suave);
+}
