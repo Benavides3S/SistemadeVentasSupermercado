@@ -196,11 +196,11 @@ Al entrar sin sesión se pide iniciar sesión. El Inicio muestra, según tus per
 
 ## Funcionamiento sin internet
 
-El sistema funciona en la red local sin internet. La única dependencia externa es **Google Fonts** (tipografía de la plantilla): sin internet se usa una tipografía del sistema y todo sigue funcionando.
+El sistema funciona en la red local sin internet. Usa la tipografía del sistema operativo. Lo único que se descarga de internet es la hoja de íconos Font Awesome 4.7 que agrega el paquete de notificaciones (Notyf) desde `stackpath.bootstrapcdn.com`: sin internet, los avisos se muestran igual, solo sin su ícono.
 
 ## Licencias
 
-El código de terceros y sus licencias están en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Antes de vender o distribuir el sistema, revisa en especial la sección de la plantilla **NiceAdmin**.
+El código de terceros y sus licencias están en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). El diseño de la interfaz es propio (solo usa Bootstrap y Bootstrap Icons, con licencia MIT).
 
 ## Problemas conocidos
 
