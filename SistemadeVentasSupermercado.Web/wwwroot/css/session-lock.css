@@ -9,7 +9,7 @@
     margin: 0;
     padding: 16px;
     border: 0;
-    background: #012970;
+    background: #0C447C;
     overflow: auto;
 }
 
@@ -18,7 +18,7 @@
 }
 
 .sv-bloqueo::backdrop {
-    background: #012970;
+    background: #0C447C;
 }
 
 .sv-bloqueo-caja {

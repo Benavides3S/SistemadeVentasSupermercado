@@ -4,12 +4,9 @@ Este sistema usa componentes de terceros. Cada uno conserva su propia licencia. 
 
 > Esta lista es una ayuda para cumplir las licencias, no asesoría legal. Antes de vender el sistema, confírmala con un abogado o con las páginas oficiales de cada licencia.
 
-## ⚠️ Plantilla NiceAdmin (BootstrapMade) — pendiente
+## Diseño de la interfaz
 
-- Archivos: `wwwroot/assets` (CSS, JS e imágenes de la plantilla), vistas `_MyLayout`, `_Header`, `_Sidebar`, `_Footer`.
-- Licencia: <https://bootstrapmade.com/license/>
-- La versión gratuita **exige mantener el enlace de crédito "Designed by BootstrapMade"** en el pie de página. Actualmente **ese crédito no está** en `Views/Shared/_Footer.cshtml`.
-- **Antes de distribuir o vender**: comprar la licencia de BootstrapMade que permite quitar el crédito, o volver a ponerlo.
+El diseño (colores, menú, encabezado, pantallas de inicio de sesión y bloqueo, logo e ícono) es propio del proyecto: `wwwroot/css/app.css`, `wwwroot/js/menu.js`, `wwwroot/img/` y las vistas de `Views/Shared`. Se apoya solo en Bootstrap y Bootstrap Icons (MIT). Antes se usaba la plantilla NiceAdmin de BootstrapMade; se quitó por completo el 2026-11-30 (no queda ningún archivo suyo).
 
 ## Paquetes NuGet (se distribuyen con la aplicación)
 
@@ -45,22 +42,24 @@ Llega **indirectamente** a través de ClosedXML. La licencia de Six Labors ("Six
 
 | Librería | Versión | Licencia | Ubicación |
 |---|---|---|---|
-| Bootstrap | 5.3.3 / 5.1.0 | MIT | `assets/vendor/bootstrap`, `lib/bootstrap` |
-| Bootstrap Icons | 1.11.3 | MIT | `assets/vendor/bootstrap-icons` |
+| Bootstrap | 5.3.3 | MIT | `lib/bootstrap` |
+| Bootstrap Icons | 1.11.3 | MIT | `lib/bootstrap-icons` |
 | jQuery | 3.6.0 | MIT | `lib/jquery` |
 | jQuery Validation | 1.19.5 | MIT | `lib/jquery-validation` |
 | jQuery Validation Unobtrusive | 4.0.0 | MIT | `lib/jquery-validation-unobtrusive` |
 | SweetAlert2 | 11.23.0 | MIT | `lib/sweetalert2` |
 
-La plantilla NiceAdmin traía además ApexCharts, Chart.js, ECharts, Quill, TinyMCE, Remix Icon, Boxicons, simple-datatables y php-email-form. No se usaban y se quitaron del proyecto. Si alguna vez se vuelve a agregar una, revisar su licencia (ApexCharts 4+ y TinyMCE 7+ ya no son MIT).
+La antigua plantilla NiceAdmin traía además ApexCharts, Chart.js, ECharts, Quill, TinyMCE, Remix Icon, Boxicons, simple-datatables y php-email-form. No se usaban y se quitaron del proyecto. Si alguna vez se vuelve a agregar una, revisar su licencia (ApexCharts 4+ y TinyMCE 7+ ya no son MIT).
 
 ### Nota sobre SweetAlert2
 
 Desde la versión 11.4.9, SweetAlert2 incluye código que, en sitios con dominio ruso (.ru, .su, .рф) y navegador en ruso, cambia el comportamiento de la página. No afecta a instalaciones en Colombia, pero conviene saberlo.
 
-## Tipografías externas
+## Tipografías
 
-- **Google Fonts** (Open Sans, Nunito, Poppins), cargadas desde `fonts.googleapis.com`: licencia SIL Open Font License 1.1. El navegador de cada cajero se conecta a los servidores de Google para descargarlas.
+No se descargan tipografías externas: se usa la letra del sistema operativo (Segoe UI en Windows).
+
+Excepción: el paquete de notificaciones (AspNetCoreHero.ToastNotification / Notyf) agrega en cada página la hoja de íconos **Font Awesome 4.7** desde `stackpath.bootstrapcdn.com` (fuente SIL OFL 1.1, CSS MIT). El navegador de cada cajero se conecta a ese servidor.
 
 ## Servicios y software externo
 

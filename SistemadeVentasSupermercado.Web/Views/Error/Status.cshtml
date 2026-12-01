@@ -1,0 +1,63 @@
+@model SistemadeVentasSupermercado.Web.Models.ErrorPageViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    // En errores del servidor no se usa el layout con menú: el menú consulta la base de datos,
+    // que puede ser justo lo que falló.
+    if (Model.Minimal)
+    {
+        Layout = "_ErrorLayout";
+    }
+}
+
+<div class="sv-error">
+    <div class="card text-center">
+        <div class="card-body p-4">
+            <div class="sv-error-icono" aria-hidden="true">
+                <i class="bi @Model.Icon"></i>
+            </div>
+            <p class="sv-error-codigo">Error @Model.StatusCode</p>
+            <h1 class="h4 mb-2">@Model.Title</h1>
+            <p class="text-secondary mb-4">@Model.Message</p>
+
+            @if (Model.Reference is not null)
+            {
+                <p class="small mb-4">
+                    Código de referencia: <code class="user-select-all">@Model.Reference</code>
+                </p>
+            }
+
+            <div class="d-flex flex-wrap gap-2 justify-content-center">
+                @if (Model.ShowReload)
+                {
+                    <button type="button" class="btn btn-primary" data-sv-recargar>
+                        <i class="bi bi-arrow-clockwise"></i> Recargar la página
+                    </button>
+                }
+                <a href="~/" class="btn @(Model.ShowReload ? "btn-outline-secondary" : "btn-primary")">
+                    <i class="bi bi-house"></i> Ir al inicio
+                </a>
+                <button type="button" class="btn btn-outline-secondary" data-sv-volver>
+                    <i class="bi bi-arrow-left"></i> Volver
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const inicio = '@Url.Content("~/")';
+        // "Volver" usa el historial; si no hay página anterior, va al inicio.
+        const volver = document.querySelector('[data-sv-volver]');
+        if (volver) volver.addEventListener('click', function () {
+            if (history.length > 1) history.back(); else location.href = inicio;
+        });
+        // Tras un formulario que falló, recargar lo volvería a enviar: se abre de nuevo la página anterior.
+        const recargar = document.querySelector('[data-sv-recargar]');
+        if (recargar) recargar.addEventListener('click', function () {
+            let anterior = null;
+            try { anterior = document.referrer ? new URL(document.referrer) : null; } catch { }
+            location.href = anterior && anterior.origin === location.origin ? anterior.href : inicio;
+        });
+    })();
+</script>
